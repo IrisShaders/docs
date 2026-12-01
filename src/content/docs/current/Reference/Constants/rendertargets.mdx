@@ -22,7 +22,7 @@ The directive creates a map between the color attachment index used in the GLSL 
 
 1. Legacy versions and compatibility profiles have access to `gl_FragData[<index>]`, an array that can be written to with the attachment index like a standard `vec4` array. In the above example writing to `gl_FragData[2]` would write to `colortex7`.
 2. Modern versions (130+) can use the `out vec4 outColorN;` variable, where `N` is replaced with the array index. In the above example writing to `outColor2` would write to `colortex7`.
-3. Newer modern versions (330+) can use layout qualifiers to specify the index, allowing the varible name to be changed. In the above example `layout(location = 2) out vec4 anArbitraryOutputName;` would write to `colortex7`.
+3. Newer modern versions (330+) can use layout qualifiers to specify the index, allowing the variable name to be changed. In the above example `layout(location = 2) out vec4 anArbitraryOutputName;` would write to `colortex7`.
 
 :::caution[Warning]
 If a buffer is requested by `RENDERTARGETS`/`DRAWBUFFERS` but not written to in the shader *invocation*, garbage data will be written to it.
