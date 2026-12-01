@@ -26,7 +26,7 @@ The required parts of `pack.ts` are composed of two separate functions: `configu
 
 ### `configureRenderer`
 
-`configureRenderer` is where you configure the aspects of how Minecraft's default rendering should change to accomodate your pipeline. This is where you define:
+`configureRenderer` is where you configure the aspects of how Minecraft's default rendering should change to accommodate your pipeline. This is where you define:
 
 - If you will use shadow maps, and if so, their settings
 - If you want sun tilt, ambient occlusion, or directional shade
@@ -124,7 +124,7 @@ void main() {
 
 ## Object shaders
 
-Previously known as `gbuffer_` shaders, these are the shaders run on world geometry. These differ in many ways from in Optifine/Iris.
+Previously known as `gbuffer_` shaders, these are the shaders run on world geometry. These differ in many ways from in OptiFine/Iris.
 
 Time to define our first shader.
 
@@ -177,7 +177,7 @@ Why are these two separate functions? Simply put, because `iris_emitVertex` _can
 However, this is not a hard limit; if needed, you can mix and match these. Just beware the unexpected.
 
 :::note[Info]
-In Iris/Optifine, you need to use texture matrices to put `light` into 0-1 range. This is not needed in Aperture, and this range is the default.
+In Iris/OptiFine, you need to use texture matrices to put `light` into 0-1 range. This is not needed in Aperture, and this range is the default.
 :::
 
 #### `VertexData`
