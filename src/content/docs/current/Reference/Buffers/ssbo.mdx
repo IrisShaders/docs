@@ -16,7 +16,7 @@ import { Badge } from '@astrojs/starlight/components';
 
 Shader Storage Buffer Objects (or SSBOs) are buffers that can store large amounts of data between shader invocations, and even between frames. Unlike images, they allow storing arbitrary data types. For more information about the limits of SSBOs in OpenGL, read the [Khronos Wiki](https://www.khronos.org/opengl/wiki/Shader_Storage_Buffer_Object). Using SSBOs with Iris requires the [`SSBO`](/current/reference/shadersproperties/flags/) feature flag.
 
-SSBOs can hold a guaranteed maximum of 128MB, and on most drivers can hold as much as the GPU physically alllows. Iris will give an error and fail to load a shader if allocating an SSBO would otherwise use up too much VRAM.
+SSBOs can hold a guaranteed maximum of 128MB, and on most drivers can hold as much as the GPU physically allows. Iris will give an error and fail to load a shader if allocating an SSBO would otherwise use up too much VRAM.
 
 :::caution[Warning]
 SSBOs require OpenGL 4.3 support, which macOS does not have. For more information, see the [macOS](/current/reference/miscellaneous/macos/) page.

@@ -11,7 +11,7 @@ import { Badge } from '@astrojs/starlight/components';
 ### `uniform sampler2D shadowcolorN;`
 ### `layout (<format>) uniform image2D shadowcolorimgN;`
 
-The shadow pass supplies two color attachments for outputing color/data, `shadowcolor0` and `shadowcolor1`. These buffers can be read from any program, and can be written to from the fragment stage of the [`shadow`](/current/reference/programs/shadow/) and [`shadowcomp`](/current/reference/programs/shadow_comp/) programs. 
+The shadow pass supplies two color attachments for outputting color/data, `shadowcolor0` and `shadowcolor1`. These buffers can be read from any program, and can be written to from the fragment stage of the [`shadow`](/current/reference/programs/shadow/) and [`shadowcomp`](/current/reference/programs/shadow_comp/) programs. 
 
 #### Writing
 Any [`shadow`](/current/reference/programs/shadow/) or [`shadowcomp`](/current/reference/programs/shadow_comp) program can write to a shadowcolor buffer. The buffers to write to can be selected with the [`RENDERTARGETS`](/current/reference/constants/rendertargets) or [`DRAWBUFFERS`](/current/reference/constants/drawbuffers/) directive.
