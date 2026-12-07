@@ -51,6 +51,9 @@ A comment should be placed after the macro, and the possible values for the opti
 
 These options can be used directly in shader code like a variable, and will be replaced with the option's value before compilation. Additionally, int options **only** can be checked using `#if`.
 
+#### Realtime Options
+Iris allows options with a value to be marked as realtime options in [`realtime.properties`](/current/reference/miscellaneous/realtime_properties/), which can be changed without reloading the shaderpack.
+
 #### Constants
 Iris/OptiFine define numerous [constants](/current/reference/constants/overview/) to control certain aspects of the shader pipeline. If a value list is added in a comment after the declaration of a numeric const, it can be added to the shaders screen like a shader define option. For example:
 

@@ -1,0 +1,34 @@
+---
+title: Enchantment Glint
+description: How to render the enchantment glint in Minecraft 26.3 and newer.
+sidebar:
+  label: Enchantment Glint
+  order: 2
+  badge:
+    text: Iris Only
+    variant: tip
+---
+
+In Minecraft 26.3 and newer, the glint on most enchanted items and armor is not rendered in [`gbuffers_armor_glint`](/current/reference/programs/gbuffers/). Instead, it must be added in the entity and hand programs (such as `gbuffers_entities` and `gbuffers_hand`).
+
+:::note
+Armor with trims and shields with banner patterns are exceptions. Their glint is still rendered in `gbuffers_armor_glint`, so this program is still needed.
+:::
+
+Iris provides the following functions for this in the fragment shader:
+
+```glsl
+bool mc_hasGlint(); // whether the current geometry has glint
+vec3 mc_sampleGlint(); // the glint color at the current fragment
+```
+
+The color from `mc_sampleGlint` includes the glint animation and the "Glint Strength" video setting. To match vanilla blending, add the square of this color. Use the [`IRIS_INLINE_GLINT`](/current/reference/macros/iris_inline_glint/) macro to detect if the current version of Iris supports these functions:
+
+```glsl title="gbuffers_entities.fsh"
+#ifdef IRIS_INLINE_GLINT
+if (mc_hasGlint()) {
+    vec3 glint = mc_sampleGlint();
+    color.rgb += glint * glint; // this is the specific blending glint uses
+}
+#endif
+```
