@@ -17,7 +17,7 @@ Terrain gets the program `dh_terrain`. This runs before normal terrain.
 Water gets the program `dh_water`.  This runs before normal water.
 
 ### Shadow
-Shadow pass gets the program `dh_shadow`. This runs before shadow terrain and shadow water respectively. 
+Shadow pass gets the program `dh_shadow`. This runs before shadow terrain and shadow water respectively.
 :::note
 The shadow pass retains the normal textures and projection.
 :::
@@ -92,6 +92,35 @@ uniform mat4 dhPreviousProjection;
 ```
 
 This is the projection matrix for the non-shadow pass of Distant Horizons. This includes a different near and far plane, see the uniforms above.
+
+## Block Textures
+
+In Iris 1.11.4 and newer, DH terrain can be textured. The `DISTANT_HORIZONS_TEXTURES` define is set if this is supported, and the following functions are available in the fragment shader of DH programs:
+
+```glsl
+bool dh_hasTexture(); // whether the current fragment has a texture
+vec4 dh_sampleTexture(); // the texture at the current fragment
+```
+
+:::note
+`dh_sampleTexture` does not return the block color. Use the snippet below for correct functionality
+:::
+
+The texture can be applied as follows:
+
+```glsl title="dh_terrain.fsh"
+vec4 color = glColor;
+
+#ifdef DISTANT_HORIZONS_TEXTURES
+    if (dh_hasTexture()) {
+        vec4 tile = dh_sampleTexture();
+        vec3 texturedColor = clamp(color.rgb * (tile.rgb * 2.0), 0.0, 1.0);
+        color.rgb = mix(color.rgb, texturedColor, tile.a);
+    }
+#endif
+```
+
+`dh_sampleTexture` may `discard` the fragment to cut out empty parts of block models.
 
 ## Block IDs
 

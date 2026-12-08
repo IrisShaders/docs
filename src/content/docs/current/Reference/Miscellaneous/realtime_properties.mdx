@@ -1,0 +1,105 @@
+---
+title: realtime.properties
+description: Allows the shader to mark options which can be changed without reloading the shaderpack.
+sidebar:
+  label: realtime.properties
+  order: 1
+  badge:
+    text: Iris Only
+    variant: tip
+---
+
+The `realtime.properties` file (located in the `shaders` folder) lets you mark [shader options](/current/reference/shadersproperties/shader_settings/) as realtime options, which can be changed without reloading the shaderpack. Iris 1.12.3 adds support for realtime options.
+
+Options can be marked as realtime in this file, with the following syntax:
+
+```properties title="realtime.properties"
+<option_name> = <type>
+
+# for example
+BLOOM_STRENGTH = float
+BORDER_FOG_DISTANCE = int
+MONOCHROME_NIGHT = bool
+```
+
+Replace:
+
+- `<option_name>` with the name of the option.
+- `<type>` with `float`, `int`, or `bool`. All values of the option must be valid for this type.
+
+Realtime options are uniforms under the hood, which Iris declares automatically. They are used by their name like any other option.
+
+## Limitations
+
+Realtime options **cannot** be used:
+
+- In constant expressions, such as `const` lines, array sizes, `case` labels, or [constants](/current/reference/constants/overview/). This is a compile error.
+- As [boolean options](/current/reference/shadersproperties/shader_settings/#boolean-options) checked with `#ifdef` or `#ifndef`. See [boolean options](#boolean-options) for the alternative.
+- In `#if` or `#elif`, except as [hybrid realtime options](#hybrid-realtime-options).
+- As [constant options](/current/reference/shadersproperties/shader_settings/#constants).
+
+```glsl title="shader code"
+const float strength = BLOOM_STRENGTH * 0.5; // error
+float strength = BLOOM_STRENGTH * 0.5; // works
+```
+
+Apart from constant expressions, Iris treats these as normal options and writes the reason to the log.
+
+:::note
+The compiler cannot optimize code based on the value of a uniform, so options which affect performance, such as sample counts, are better left as normal options.
+:::
+
+## Boolean options
+
+To make a boolean option realtime, use `true` and `false` as the values of the option, and check it with `if`:
+
+```glsl title="shader code"
+#define MONOCHROME_NIGHT true // [true false]
+
+if (MONOCHROME_NIGHT) {
+  // code here only if MONOCHROME_NIGHT is true
+}
+```
+
+In [profiles](/current/reference/shadersproperties/shader_settings/#profiles), these options are set with `OPTION=true` and `OPTION=false`.
+
+## Hybrid realtime options
+
+`int` options which are compared with a number in `#if` or `#elif` are hybrid realtime options, which only reload the shaderpack when the result of a comparison changes:
+
+```glsl title="shader code"
+#define STARS 5 // [0 1 2 3 4 5 6 7 8 9 10]
+
+#if STARS > 0
+  //... more star code
+  vec3 starBrightness = stars * STARS;
+  //... more star code
+#endif
+```
+
+In this example, switching between values from `1` to `10` does not reload the shaderpack, while switching to or from `0` does.
+
+:::tip
+For a good user experience, only make these options realtime if the result of the comparison changes at either end of the slider, as in the example above. This is intuitive and does not disrupt anything. If it changes in the middle of the slider (such as `#if STARS > 5`), sliding past that point stops the realtime changes, and releasing the slider there reloads the shaderpack.
+:::
+
+The comparison must be in the form `OPTION <operator> <number>`, where `<operator>` is `==`, `!=`, `<`, `>`, `<=`, or `>=`. Multiple comparisons can be combined with `&&`, `||`, and parentheses.
+
+Any other use makes the option a normal option, including use through another macro. Such conditions can often be rewritten:
+
+| Normal option               | Hybrid realtime option |
+| --------------------------- | ---------------------- |
+| `#ifdef STARS`              | `#if STARS != 0`       |
+| `#if 0 < STARS`             | `#if STARS > 0`        |
+| `#if STARS * 2 > 4`         | `#if STARS > 2`        |
+| `#if STARS == STARS_BRIGHT` | `#if STARS == 10`      |
+
+## Custom uniforms
+
+Realtime options can be used in [custom uniforms and variables](/current/reference/shadersproperties/custom_uniforms/), which use the current value of the option:
+
+```properties title="shaders.properties"
+uniform.float.bloomAmount = BLOOM_STRENGTH * (1.0 + rainStrength)
+```
+
+All other directives in `shaders.properties` use the value the option had when the shaderpack was loaded.
