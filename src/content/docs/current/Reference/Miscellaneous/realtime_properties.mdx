@@ -37,13 +37,14 @@ Realtime options **cannot** be used:
 - As [boolean options](/current/reference/shadersproperties/shader_settings/#boolean-options) checked with `#ifdef` or `#ifndef`. See [boolean options](#boolean-options) for the alternative.
 - In `#if` or `#elif`, except as [hybrid realtime options](#hybrid-realtime-options).
 - As [constant options](/current/reference/shadersproperties/shader_settings/#constants).
+- In [`setup`](/current/reference/programs/setup/) programs.
 
 ```glsl title="shader code"
 const float strength = BLOOM_STRENGTH * 0.5; // error
 float strength = BLOOM_STRENGTH * 0.5; // works
 ```
 
-Apart from constant expressions, Iris treats these as normal options and writes the reason to the log.
+Apart from constant expressions and `setup` programs, Iris treats these as normal options and writes the reason to the log.
 
 :::note
 The compiler cannot optimize code based on the value of a uniform, so options which affect performance, such as sample counts, are better left as normal options.
