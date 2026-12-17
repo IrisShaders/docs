@@ -1,0 +1,34 @@
+---
+title: particle.properties
+description: Allows the shader to assign IDs to particles.
+sidebar:
+  label: particle.properties
+  order: 1
+  badge:
+    text: Iris Only
+    variant: tip
+---
+
+The `particle.properties` file lets you assign IDs to specific particles by their Minecraft ID. These IDs can be read through [`mc_Entity.x`](/current/reference/attributes/mc_entity/) in [gbuffers](/current/reference/programs/gbuffers/) and [shadow](/current/reference/programs/shadow/) shaders. The `particle.properties` file should be placed in the `shaders` folder. Check for support with [`IRIS_PARTICLE_PROPERTIES_SUPPORT`](/current/reference/macros/iris_particle_properties_support/).
+
+Particles can be assigned to an ID in this file, with the following syntax:
+```properties title=particle.properties
+particle.<ID> = [<namespace>:]<particle_id>
+
+# for example
+particle.1 = minecraft:flame minecraft:small_flame
+particle.2 = minecraft:smoke minecraft:large_smoke
+```
+
+The optional namespace allows support for modded particles. Multiple particles can be assigned to a single ID, however a particle cannot have more than one ID. IDs are stored internally as 16-bit unsigned integers, and can store values between `0` and `65534`. This limit also applies to the block ID in `mc_Entity.y`, so block IDs above `65534` do not work in particles.
+
+In particle and weather programs, `in vec2 mc_Entity;` contains:
+- `x`: the particle ID from this file, or `-1.0` if the particle is not in it (`0.0` without a `particle.properties` file).
+- `y`: the block ID from [`block.properties`](/current/reference/miscellaneous/block_properties/) for particles with a block state, such as block breaking particles, or `-1.0` otherwise.
+
+See [`mc_Entity`](/current/reference/attributes/mc_entity/) for more information.
+
+### Hardcoded IDs
+The following IDs do not exist in Minecraft but are hardcoded by Iris:
+- `minecraft:weather_rain`: Rain particles from [`gbuffers_weather`](/current/reference/programs/gbuffers/).
+- `minecraft:weather_snow`: Snow particles from [`gbuffers_weather`](/current/reference/programs/gbuffers/).

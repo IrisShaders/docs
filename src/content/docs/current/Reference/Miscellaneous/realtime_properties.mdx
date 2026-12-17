@@ -95,6 +95,10 @@ Any other use makes the option a normal option, including use through another ma
 | `#if STARS * 2 > 4`         | `#if STARS > 2`        |
 | `#if STARS == STARS_BRIGHT` | `#if STARS == 10`      |
 
+## Detecting changes
+
+The [`isChangingRealtimeSetting`](/current/reference/uniforms/system/#ischangingrealtimesetting) uniform is `true` while the user changes a realtime option. It can be used to, for example, reset temporal accumulation.
+
 ## Custom uniforms
 
 Realtime options can be used in [custom uniforms and variables](/current/reference/shadersproperties/custom_uniforms/), which use the current value of the option:

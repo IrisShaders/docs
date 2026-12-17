@@ -8,7 +8,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-The `block.properties` file (located in the `shaders` folder) lets you assign IDs to specific blocks/block entities by their Minecraft ID. These IDs can be read through [`mc_Entity`](/current/reference/attributes/mc_entity/) and [`blockEntityId`](/current/reference/uniforms/id/#blockentityid) respectively in [gbuffers](/current/reference/programs/gbuffers/) and [shadow](/current/reference/programs/shadow/) shaders. The `block.properties` file should be placed in the `shaders` folder.
+The `block.properties` file (located in the `shaders` folder) lets you assign IDs to specific blocks/block entities by their Minecraft ID. These IDs can be read through [`mc_Entity`](/current/reference/attributes/mc_entity/) and [`blockEntityId`](/current/reference/uniforms/id/#blockentityid) respectively in [gbuffers](/current/reference/programs/gbuffers/) and [shadow](/current/reference/programs/shadow/) shaders. Particles with a block state also provide the block ID, see [`particle.properties`](/current/reference/miscellaneous/particle_properties/). The `block.properties` file should be placed in the `shaders` folder.
 
 Blocks and block entities can be assigned to an ID in this file, with the following syntax:
 ```properties title="block.properties"

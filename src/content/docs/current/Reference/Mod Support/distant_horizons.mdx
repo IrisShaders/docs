@@ -16,6 +16,13 @@ Terrain gets the program `dh_terrain`. This runs before normal terrain.
 ### Water
 Water gets the program `dh_water`.  This runs before normal water.
 
+### Generic
+Generic objects get the program `dh_generic`, which falls back to `dh_terrain`. These are clouds, beacon beams, and objects added by other mods, such as LOD entity rendering.
+
+- For clouds, the [`renderStage`](/current/reference/uniforms/rendering/#renderstage) uniform is [`MC_RENDER_STAGE_CLOUDS`](/current/reference/macros/render_stages/).
+- Beacon beams have the `dhMaterialId` `DH_BLOCK_ILLUMINATED`.
+- Generic objects have no block textures, so `dh_hasTexture` returns `false`.
+
 ### Shadow
 Shadow pass gets the program `dh_shadow`. This runs before shadow terrain and shadow water respectively.
 :::note

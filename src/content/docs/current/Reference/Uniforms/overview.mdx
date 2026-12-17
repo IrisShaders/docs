@@ -81,6 +81,7 @@ Below is an index of all uniforms available in Iris. Uniforms marked as <Badge t
 | [currentDate](/current/reference/uniforms/system/#currentdate)             | ivec3 |               | System date: (year, month, day)                                | <Badge text="Iris Exclusive" variant="tip"/> |
 | [currentTime](/current/reference/uniforms/system/#currenttime)             | ivec3 |               | System time: (hour, minute, second)                            | <Badge text="Iris Exclusive" variant="tip"/> |
 | [currentYearTime](/current/reference/uniforms/system/#currentyeartime)     | ivec2 |               | Time since beginning of the year and until the end of the year | <Badge text="Iris Exclusive" variant="tip"/> |
+| [isChangingRealtimeSetting](/current/reference/uniforms/system/#ischangingrealtimesetting) | bool | true / false | Whether the user is changing a realtime option | <Badge text="Iris Exclusive (1.12.3+)" variant="tip"/> |
 
 ## ID
 | Uniform                                                                            | Type | Value range     | Description                                                             | Tag                                                    |
@@ -141,6 +142,8 @@ Below is an index of all uniforms available in Iris. Uniforms marked as <Badge t
 | [entityColor](/current/reference/uniforms/rendering/#entitycolor)                   | vec4  | [0,1]            | Entity tint color                                                 |                                              |
 | [blendFunc](/current/reference/uniforms/rendering/#blendfunc)                       | ivec4 |                  | Alpha blending function multipliers: (srcRGB, dstRGB, srcA, dstA) |                                              |
 | [atlasSize](/current/reference/uniforms/rendering/#atlassize)                       | ivec2 | [0, - )          | Resolution of the texture atlas, `0` if not bound                 |                                              |
+| [gtextureId](/current/reference/uniforms/rendering/#gtextureid)                     | int   |                  | Identifier of the texture bound to `gtexture`                     | <Badge text="Iris Exclusive" variant="tip"/> |
+| [gtextureSize](/current/reference/uniforms/rendering/#gtexturesize)                 | ivec2 | [0, - )          | Size of the texture bound to `gtexture`                           | <Badge text="Iris Exclusive" variant="tip"/> |
 | [renderStage](/current/reference/uniforms/rendering/#renderstage)                   | int   |                  | "Render stage" of the current geometry                            |                                              |
 | [fogColor](/current/reference/uniforms/rendering/#fogcolor)                         | vec3  | [0,1]            | Horizon fog color                                                 |                                              |
 | [skyColor](/current/reference/uniforms/rendering/#skycolor)                         | vec3  | [0,1]            | Upper sky color                                                   |                                              |
