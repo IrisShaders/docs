@@ -1,6 +1,6 @@
 ---
 title: mc_Entity
-description: The block ID and render type of the vertex.
+description: The block ID and render type of the vertex, or the particle ID.
 sidebar:
   label: mc_Entity
   order: 2
@@ -8,7 +8,7 @@ sidebar:
 
 ### `in vec2 mc_Entity;`
 
-**Valid Programs**: `gbuffers_terrain.vsh`, `gbuffers_water.vsh`, `shadow.vsh`
+**Valid Programs**: `gbuffers_terrain.vsh`, `gbuffers_water.vsh`, `gbuffers_particles.vsh`, `gbuffers_particles_translucent.vsh`, `gbuffers_weather.vsh`, `shadow.vsh`
 
 ---
 
@@ -24,4 +24,10 @@ When [`block.properties`](/current/reference/miscellaneous/block_properties/) is
 
 The `y` component stores the "render type", which is `1.0` for fluids (water, lava, etc.) and `-1.0` for all other blocks.
 
-This attribute is only available for terrain. For other types of geometry, see [`entityid`](/current/reference/uniforms/id/#entityid) and [`blockentityid`](/current/reference/uniforms/id/#blockentityid).
+In particle and weather programs, the `x` component instead stores the particle ID which was assigned in [`particle.properties`](/current/reference/miscellaneous/particle_properties/). If an ID for the current particle is not defined, a value of `-1.0` is sent. If [`particle.properties`](/current/reference/miscellaneous/particle_properties/) isn't present in the shader pack files, a value of `0.0` is sent.
+
+For particles with a block state, such as block breaking particles, the `y` component stores the block ID from [`block.properties`](/current/reference/miscellaneous/block_properties/). It is `-1.0` for all other particles.
+
+---
+
+This attribute is only available for terrain, particles, and weather. For other types of geometry, see [`entityid`](/current/reference/uniforms/id/#entityid) and [`blockentityid`](/current/reference/uniforms/id/#blockentityid).

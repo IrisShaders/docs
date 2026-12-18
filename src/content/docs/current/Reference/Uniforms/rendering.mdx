@@ -126,6 +126,24 @@ This value stores the size of the texture atlas. It only stores a value when the
 ----------------
 
 
+## gtextureId <Badge text="Iris Exclusive" variant="tip" size="medium" />
+```glsl
+uniform int gtextureId;
+```
+This value stores an identifier of the texture bound to [`gtexture`](/current/reference/buffers/atlases/#uniform-sampler2d-gtexture). Don't rely on specific values.
+
+----------------
+
+
+## gtextureSize <Badge text="Iris Exclusive" variant="tip" size="medium" />
+```glsl
+uniform ivec2 gtextureSize;
+```
+This value stores the size in pixels of the texture bound to [`gtexture`](/current/reference/buffers/atlases/#uniform-sampler2d-gtexture). Unlike [`atlasSize`](/current/reference/uniforms/rendering/#atlassize), it also works for textures which are not atlases. Value is `0` if no texture is bound.
+
+----------------
+
+
 ## renderStage
 ```glsl
 uniform int renderStage;
