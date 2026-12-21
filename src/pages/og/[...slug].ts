@@ -7,7 +7,6 @@ const pages = Object.fromEntries(entries.map(({ data, id }) => [id, { data }]))
 
 export const { getStaticPaths, GET } = await OGImageRoute({
   pages,
-  param: 'slug',
   getImageOptions: (_path: string, page: (typeof pages)[number]) => {
     return {
       title: page.data.title,

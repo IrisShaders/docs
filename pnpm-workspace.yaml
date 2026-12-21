@@ -1,3 +1,7 @@
 allowBuilds:
   esbuild: true
   sharp: true
+minimumReleaseAgeExclude:
+  - '@astrojs/starlight@0.43.4'
+overrides:
+  "@astrojs/starlight>@astrojs/markdown-satteri": "0.5.0"
