@@ -6,9 +6,9 @@ sidebar:
   order: 4
 ---
 
-**Required stages**: vertex, fragment  
-**Optional stages**: geometry, tessellation  
-**Output buffers**: [shadowcolor](/current/reference/buffers/shadowcolor/), [shadowtex](/current/reference/buffers/shadowtex/)  
+**Required stages**: vertex, fragment
+**Optional stages**: geometry, tessellation
+**Output buffers**: [shadowcolor](/current/reference/buffers/shadowcolor/), [shadowtex](/current/reference/buffers/shadowtex/)
 **Valid suffixes**: no suffix
 
 -------------------------------------------------
@@ -21,10 +21,12 @@ This program is similar to the [gbuffers](/current/reference/programs/gbuffers/)
 ## Additional Shadow Programs (Iris 1.8+)
 Iris 1.8 adds 5 additional shadow programs. These programs allow rendering of specific geometry with different shader code, similar to [gbuffers](/current/reference/programs/gbuffers/). If any of these programs are not present, the geometry will be rendered in the base `shadow` program, and if that program is not present a default shader will be used.
 
-| Shadow program    | Geometry that it renders |
-| ----------------- | ------------------------ |
-| `shadow_solid`    | solid terrain            |
-| `shadow_cutout`   | cutout terrain           |
-| `shadow_water`    | translucent terrain      |
-| `shadow_entities` | entities and beacon beam |
-| `shadow_block`    | block entities           |
+| Shadow program        | Geometry that it renders | Fallback program  |
+| --------------------- | ------------------------ | ----------------- |
+| `shadow_solid`        | solid terrain            | `shadow`          |
+| `shadow_cutout`       | cutout terrain           | `shadow`          |
+| `shadow_water`        | translucent terrain      | `shadow`          |
+| `shadow_entities`     | entities                 | `shadow`          |
+| `shadow_block`        | block entities           | `shadow`          |
+| `shadow_beaconbeam`   | beacon beam (Iris 1.12.6+, requires [`beacon.beam.shadow=true`](/current/reference/shadersproperties/rendering/#beaconbeamshadow-)) | `shadow_entities` |
+| `shadow_energy_swirl` | energy swirl on charged creepers and the Wither (Iris 1.12.6+, rendered fullbright) | `shadow_entities` |
