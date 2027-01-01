@@ -38,6 +38,11 @@ The following attributes are supported in DH programs:
 `gl_Color`
 `dhMaterialId`
 
+Only when `DISTANT_HORIZONS_EXTENDED_DATA` is defined:
+`dhBlockId`
+`dhModelUv`
+`dhIsBlockModel`
+
 The following built in uniforms are supported:
 
 `gl_ModelViewMatrix(Inverse, etc)`
@@ -55,6 +60,14 @@ The DH shadow pass is **automatically enabled**. It can be turned on or off with
 ### Checking for Distant Horizons
 
 All programs and properties have the `DISTANT_HORIZONS` define set if DH is enabled.
+
+### Checking for extended data
+
+The `DISTANT_HORIZONS_EXTENDED_DATA` define is set if DH is enabled and Iris supports the extended data. It signals support for `dhBlockId`, `dhModelUv`, `dhIsBlockModel`, `dhRenderPass`, `dhDetailLevel`, and `dhWaterAverageColor`.
+
+:::note
+Requires Distant Horizons 3.5.0 or newer.
+:::
 
 ## Samplers
 
@@ -100,6 +113,36 @@ uniform mat4 dhPreviousProjection;
 
 This is the projection matrix for the non-shadow pass of Distant Horizons. This includes a different near and far plane, see the uniforms above.
 
+### dhRenderPass
+
+```glsl
+uniform int dhRenderPass;
+```
+
+This uniform specifies the pass DH would use to draw the current terrain. Available in the vertex and fragment stages when `DISTANT_HORIZONS_EXTENDED_DATA` is defined. It is `-1` for generic objects, and otherwise one of:
+
+```text
+DH_RENDER_PASS_OPAQUE // Opaque pass
+DH_RENDER_PASS_OPAQUE_WITHOUT_SSAO // Opaque pass without SSAO
+DH_RENDER_PASS_TRANSPARENT // Transparent pass
+```
+
+### dhDetailLevel
+
+```glsl
+uniform int dhDetailLevel;
+```
+
+This uniform specifies the detail level of the current LOD: `0` is 1 block, `1` is 2 blocks, `2` is 4 blocks, and so on. It is `-1` for generic objects such as clouds. Only available when `DISTANT_HORIZONS_EXTENDED_DATA` is defined.
+
+### dhWaterAverageColor
+
+```glsl
+uniform vec3 dhWaterAverageColor;
+```
+
+This uniform specifies the average color of the still water texture, without the biome tint. It follows the active resource pack, which is useful for effects such as water highlights. Only available when `DISTANT_HORIZONS_EXTENDED_DATA` is defined.
+
 ## Block Textures
 
 In Iris 1.11.4 and newer, DH terrain can be textured. The `DISTANT_HORIZONS_TEXTURES` define is set if this is supported, and the following functions are available in the fragment shader of DH programs:
@@ -133,7 +176,7 @@ vec4 color = glColor;
 
 **Normal block IDs (`mc_Entity`) are not supported.**
 
-Iris provides "mini-IDs" in the form of `int dhMaterialId` automatically declared.
+Iris provides "mini-IDs" in the form of `int dhMaterialId` automatically declared. [Full block IDs](#dhblockid) are also provided when `DISTANT_HORIZONS_EXTENDED_DATA` is defined.
 
 All Mini-ID's get their own definitions that can be used in any program.
 
@@ -155,3 +198,18 @@ DH_BLOCK_WATER // Water...
 DH_BLOCK_AIR // Air. This should never be accessible/used.
 DH_BLOCK_ILLUMINATED // Any block not in this list that emits light
 ```
+
+### dhBlockId
+
+`int dhBlockId` is the ID assigned to the block in [`block.properties`](/current/reference/miscellaneous/block_properties/), or `-1` if the block is not listed. It is automatically declared in DH vertex shaders. Only available when `DISTANT_HORIZONS_EXTENDED_DATA` is defined.
+
+## Block Models
+
+When `DISTANT_HORIZONS_EXTENDED_DATA` is defined, the following are automatically declared in DH vertex shaders:
+
+- `bool dhIsBlockModel`: whether the vertex belongs to a block model rather than a full block.
+- `vec2 dhModelUv`: which part of the texture a model corner is on. This can be used for effects such as swaying plants.
+
+Use `dhIsBlockModel` to detect block models. `dhModelUv` is not always zero on full blocks, for example on grass blocks, which have two layers.
+
+For generic objects, `dhBlockId` is `-1`, `dhModelUv` is zero, and `dhIsBlockModel` is `false`.
